@@ -11,6 +11,7 @@ const messageVide = modalePanier.querySelector("[data-panier-vide]");
 const compteurs = document.querySelectorAll("[data-compteur]");
 const annonce = document.querySelector("[data-annonce]");
 const boutonsAjouter = document.querySelectorAll(".bouton-ajouter");
+const annoncePanier = document.querySelector("[data-annonce-panier]");
 
 // ---------- État du panier ----------
 
@@ -72,7 +73,7 @@ function afficherPanier() {
 
 /**
 Crée l'élément <li> qui représente un article dans le panier.
-/
+*/
 function creerElementArticle(article) {
     const item = document.createElement("li");
     item.classList.add("panier__item");
@@ -96,7 +97,10 @@ function creerElementArticle(article) {
     boutonRetirer.type = "button";
     boutonRetirer.classList.add("panier__retirer");
     boutonRetirer.textContent = "Retirer du panier";
-    boutonRetirer.setAttribute("aria-label", `Retirer ${article.nom}, ${article.type}, du panier`);
+    boutonRetirer.setAttribute(
+    "aria-label",
+    `Retirer du panier : ${article.nom}, ${article.type}`
+    );
     boutonRetirer.addEventListener("click", () => retirerDuPanier(article.id));
 
     details.append(type, prix, boutonRetirer);
@@ -114,13 +118,22 @@ function mettreAJourCompteurs() {
         compteur.textContent = panier.length;
         compteur.hidden = panier.length === 0;
     });
+
+    boutonPanier.setAttribute(
+        "aria-label",
+        `Ouvrir le panier d'achat, ${panier.length} article(s)`
+    );
 }
 
 
 // Transmet un message aux lecteurs d'écran (zone aria-live).
 
 function annoncer(message) {
-    annonce.textContent = message;
+    if (modalePanier.open) {
+        annoncePanier.textContent = message;
+    } else {
+        annonce.textContent = message;
+    }
 }
 
 // ---------- Écouteurs d'événements ----------
