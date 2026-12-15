@@ -1,0 +1,405 @@
+/* VERSION MOBILE */
+/* Structure générale de la page Contact */
+.page-contact {
+    background-color: black;
+    padding: 2rem;
+}
+
+/* Titre de la page */
+.page-contact h2 {
+    font-family: 'Damion', cursive;
+    font-weight: normal;
+    color: #d679a6;
+    text-align: center;
+    font-size: 4rem;
+    margin: 0 0 3rem;
+    text-transform: uppercase;
+}
+
+/* Structure du formulaire */
+#formulaire-contact {
+    background-color: #f5c555;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Organisation des champs */
+.page-contact .champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+/* Apparence des étiquettes */
+.page-contact label {
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Apparence des champs de saisie */
+.page-contact .champ input,
+.page-contact .champ select {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid black;
+    border-radius: 0;
+    color: black;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0.8rem 0;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Champ sélectionné */
+.page-contact .champ input:focus,
+.page-contact .champ select:focus {
+    outline: 2px solid black;
+    outline-offset: 2px;
+}
+
+/* Apparence des encadrés */
+.page-contact fieldset {
+    border: 2px solid #d679a6;
+    padding: 2rem;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Titres des encadrés */
+.page-contact legend {
+    color: white;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+/* Organisation des informations générales */
+.page-contact .informations-generales {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+/* Retirer la bordure autour des activités */
+.page-contact .activites {
+    border: none;
+    padding: 0;
+}
+
+/* Section Adresse */
+.page-contact .adresse {
+    background-color: #e6a084;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 4rem 3rem;
+}
+.page-contact .adresse select {
+    width: 75%;
+    border: 1px solid black;
+    padding: 1rem;
+    background-color: transparent;
+    border-radius: 0;
+}
+
+
+/* Organisation des autres sections */
+.page-contact .preferences,
+.page-contact .evaluation,
+.page-contact .spectacle,
+.page-contact .mot-de-passe {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Organisation des choix */
+.page-contact .choix-activites,
+.page-contact .choix-membres {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Alignement des choix et des étiquettes */
+.page-contact .choix-activites > div,
+.page-contact .choix-membres > div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Dimensions des cases et des boutons radio */
+.page-contact input[type="checkbox"],
+.page-contact input[type="radio"] {
+    width: auto;
+    margin: 0;
+    accent-color: #d679a6;
+}
+
+/* Sélecteur de couleur */
+.page-contact input[type="color"] {
+    width: 35px;
+    height: 25px;
+    padding: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Personnalisation du curseur range */
+.page-contact .champ input[type="range"] {
+    appearance: none;
+    background-color: #d679a6;
+    height: 0.8rem;
+    border: none;
+    border-radius: 1rem;
+    padding: 0;
+    margin: 2rem 0;
+    cursor: pointer;
+}
+
+.page-contact .evaluation .champ:last-child {
+    border-bottom: 1px solid black;
+    padding-bottom: 1rem;
+}
+
+/* Bouton du curseur */
+.page-contact input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    background-color: #f5c555;
+    border: 2px solid #d679a6;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+/* Organisation des boutons */
+.page-contact .boutons-formulaire {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+}
+
+/* Apparence des boutons */
+.page-contact .boutons-formulaire button {
+    background-color: transparent;
+    border: 1px solid black;
+    color: black;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    width: 12rem;
+    padding: 1.5rem 0;
+}
+
+/* Survol des boutons */
+.page-contact .boutons-formulaire button:hover {
+    background-color: #d679a6;
+}
+
+/* Espacement entre les sections */
+.page-contact .preferences {
+    margin-top: 4rem;
+    gap: 3rem;
+}
+
+.page-contact .evaluation {
+    margin-top: 6rem;
+}
+
+.page-contact .spectacle {
+    margin-top: 6rem;
+}
+
+.page-contact .membres {
+    margin-top: 4rem;
+}
+
+.page-contact .mot-de-passe {
+    width: 75%;
+}
+
+/* Marges des encadrés */
+.page-contact .informations-generales,
+.page-contact .adresse,
+.page-contact .membres {
+    width: 82%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Centrer le footer */
+.page-contact + footer {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+/* VERSION DESKTOP */
+@media screen and (min-width: 1200px) {
+
+    /* Informations générales */
+    .page-contact .informations-generales {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-contact .champ-large {
+        grid-column: 1 / -1;
+    }
+
+        /* Adresse */
+    .page-contact .adresse {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        padding: 2rem;
+    }
+
+    .page-contact .adresse select {
+    width: 100%;
+    }
+
+        /* Préférences */
+    .page-contact .preferences {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+        /* Site web et notation */
+    .page-contact .evaluation {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+        /* Spectacle et activités */
+    .page-contact .spectacle {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-contact .choix-activites {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+        /* Membres du groupe */
+    .page-contact .choix-membres {
+        flex-direction: row;
+        justify-content: space-evenly;
+    }
+
+        /* Espacement des sections */
+.page-contact .preferences,
+.page-contact .evaluation,
+.page-contact .spectacle,
+.page-contact .membres,
+.page-contact .mot-de-passe {
+    margin-top: 2rem;
+}
+
+.page-contact .preferences {
+    gap: 2rem;
+}
+
+.page-contact .mot-de-passe {
+    width: 100%;
+}
+
+        /* Élargir les encadrés */
+.page-contact fieldset.informations-generales,
+.page-contact fieldset.adresse,
+.page-contact fieldset.membres {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+}
+
+.page-contact .informations-generales {
+    column-gap: 60px;
+}
+
+        /* Les champs de l'adresse */
+.page-contact .adresse input {
+    width: 45%;
+}
+
+.page-contact .adresse select {
+    width: 55%;
+}
+
+.page-contact .adresse {
+    padding: 60px 30px 30px;
+}
+
+        /* Ajustement des marges */
+.page-contact .preferences,
+.page-contact .evaluation {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 30px;
+    column-gap: 50px;
+}
+
+.page-contact .spectacle {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 30px;
+    column-gap: 50px;
+}
+
+.page-contact .choix-membres {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.page-contact .choix-membres > div {
+    justify-content: flex-start;
+}
+
+.page-contact .mot-de-passe {
+    width: 100%;
+    max-width: none;
+    padding: 0 30px;
+}
+
+.page-contact .mot-de-passe input {
+    width: 75%;
+}
+
+        /* Taille des textes */
+.page-contact form {
+    font-size: 1.2rem;
+}
+
+.page-contact input,
+.page-contact select {
+    font-size: inherit;
+}
+
+.page-contact .activites legend {
+    text-align: left;
+    margin-left: 0;
+    padding: 0;
+}
+
+.page-contact .choix-activites {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+}

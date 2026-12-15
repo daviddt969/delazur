@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELAZUR - contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Damion&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/app.css">
+    <script src="./assets/js/contact.js" defer></script>
+</head>
+<body>
+    <header>
+    <div>
+        <img src="./assets/img/delazur_logo.png" alt="Logo de Delazur">
+        <h1 class="visuallyhidden">Delazur</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a class="serif" href="./index.html">Accueil</a></li>
+            <li><a class="serif" href="./spectacles.html">Spectacles</a></li>
+            <li><a class="serif" href="./boutique.html">Boutique</a></li>
+            <li><a class="serif" href="./contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+    <main class="page-contact">
+
+    
+    <h2>Contact</h2>
+
+    <form id="formulaire-contact" method="post" enctype="multipart/form-data">
+
+        <fieldset class="informations-generales">
+
+            <legend>Informations générales</legend>
+
+            <div class="champ">
+                <label for="prenom">Prénom</label>
+                <input type="text" id="prenom" name="prenom"
+                    minlength="2" pattern="[\p{L}]{2}[\p{L}\s'\-]*|[\p{L}][\s'\-][\p{L}][\p{L}\s'\-]*"
+                    title="Inscrivez un prénom contenant au moins deux lettres" required>
+            </div>
+
+            <div class="champ">
+                <label for="nom">Nom de famille</label>
+                <input type="text" id="nom" name="nom"
+                    minlength="2" pattern="[\p{L}]{2}[\p{L}\s'\-]*|[\p{L}][\s'\-][\p{L}][\p{L}\s'\-]*"
+                    title="Inscrivez un nom contenant au moins deux lettres" required>
+            </div>
+
+            <div class="champ champ-large">
+                <label for="courriel">Adresse courriel</label>
+                <input type="email" id="courriel" name="courriel" required>
+            </div>
+
+            <div class="champ">
+                <label for="naissance">Date de naissance</label>
+                <input type="date" id="naissance" name="naissance">
+            </div>
+
+            <div class="champ">
+                <label for="age">Et ton âge?</label>
+                <input type="number" id="age" name="age" min="0" max="99">
+            </div>
+
+            <div class="champ champ-large">
+                <label for="telephone">Numéro de téléphone</label>
+                <input type="tel" id="telephone" name="telephone">
+            </div>
+
+        </fieldset>
+
+        <fieldset class="adresse">
+
+    <legend>Adresse</legend>
+
+    <div class="champ">
+        <label for="numero-civique">Numéro civique</label>
+        <input type="text" id="numero-civique" name="numero-civique">
+    </div>
+
+    <div class="champ">
+        <label for="rue">Rue</label>
+        <input type="text" id="rue" name="rue">
+    </div>
+
+    <div class="champ">
+        <label for="province">Province</label>
+        <select id="province" name="province">
+            <option value="ab">Alberta</option>
+            <option value="cb">Colombie-Britannique</option>
+            <option value="ipe">Île-du-Prince-Édouard</option>
+            <option value="mb">Manitoba</option>
+            <option value="nb">Nouveau-Brunswick</option>
+            <option value="ne">Nouvelle-Écosse</option>
+            <option value="on">Ontario</option>
+            <option value="qc">Québec</option>
+            <option value="sk">Saskatchewan</option>
+            <option value="tnl">Terre-Neuve-et-Labrador</option>
+            <option value="tno">Territoires du Nord-Ouest</option>
+            <option value="nu">Nunavut</option>
+            <option value="yk">Yukon</option>
+        </select>
+    </div>
+
+    <div class="champ">
+        <label for="pays">Pays</label>
+        <input type="text" id="pays" name="pays" value="Canada">
+    </div>
+
+    <div class="champ">
+        <label for="code-postal">Code Postal</label>
+        <input type="text" id="code-postal" name="code-postal"
+            pattern="[ABCEGHJ-NPRSTVXYabceghj-nprstvxy][0-9][ABCEGHJ-NPRSTV-Zabceghj-nprstv-z] ?[0-9][ABCEGHJ-NPRSTV-Zabceghj-nprstv-z][0-9]"
+            maxlength="7" title="Format attendu : A1A 1A1">
+    </div>
+
+</fieldset>
+
+
+    <div class="preferences">
+        <div class="champ">
+            <label for="couleur">Votre couleur préférée?</label>
+            <input type="color" id="couleur" name="couleur">
+        </div>
+
+        <div class="champ">
+            <label for="images">Vos images préférées?</label>
+            <input type="file" id="images" name="images"
+                accept="image/*" multiple>
+        </div>
+
+        <div class="champ">
+            <label for="mois">Votre mois préféré? De quelle année?</label>
+            <input type="month" id="mois" name="mois">
+        </div>
+
+            <div class="champ">
+            <label for="semaine">Votre semaine préférée de tous les temps?</label>
+            <input type="week" id="semaine" name="semaine">
+            </div>
+    </div>
+
+    <div class="evaluation">
+
+    <div class="champ">
+        <label for="site">Un site que nous devons découvrir?</label>
+        <input type="url" id="site" name="site">
+    </div>
+
+    <div class="champ">
+        <label for="note">Quelle note lui donnez-vous?</label>
+        <input type="range" id="note" name="note"
+            min="0" max="10" step="1" value="5">
+    </div>
+    </div>
+
+    <div class="spectacle">
+
+    <div class="champ">
+        <label for="date-spectacle">
+            La date et l'heure du show que tu veux venir voir?
+        </label>
+        <input type="datetime-local" id="date-spectacle" name="date-spectacle">
+    </div>
+
+    <fieldset class="activites">
+
+        <legend>Durant ce show, tu veux...</legend>
+
+        <div class="choix-activites">
+
+            <div>
+                <label for="danser">Danser</label>
+                <input type="checkbox" id="danser" name="activites" value="danser">
+            </div>
+
+            <div>
+                <label for="groover">Groover</label>
+                <input type="checkbox" id="groover" name="activites" value="groover">
+            </div>
+
+            <div>
+                <label for="coucher-tard">Me coucher tard</label>
+                <input type="checkbox" id="coucher-tard" name="activites" value="coucher-tard">
+            </div>
+
+        </div>
+
+    </fieldset>
+        </div>
+
+<fieldset class="membres">
+
+    <legend>Votre membre du groupe préféré?</legend>
+
+    <div class="choix-membres">
+
+        <div>
+            <input type="radio" id="alain" name="membre" value="alain">
+            <label for="alain">Alain Jasmine</label>
+        </div>
+        <div>
+            <input type="radio" id="jacques" name="membre" value="jacques">
+            <label for="jacques">Jacques Danger</label>
+        </div>
+        <div>
+            <input type="radio" id="dove" name="membre" value="dove">
+            <label for="dove">Dove</label>
+        </div>
+        <div>
+            <input type="radio" id="dr-homme" name="membre" value="dr-homme">
+            <label for="dr-homme">Dr Homme</label>
+        </div>
+
+    </div>
+
+</fieldset>
+
+
+<div class="champ mot-de-passe">
+    <label for="mot-de-passe">Mot de paaaaaaaaaasse?</label>
+    <input type="password" id="mot-de-passe" name="mot-de-passe"
+        pattern="Kaput Draconis"
+        title="Le mot de passe doit être Kaput Draconis"
+        required>
+</div>
+
+
+<div class="boutons-formulaire">
+    <button type="reset">Réinitialiser</button>
+    <button type="submit">Soumettre</button>
+</div>
+
+    </form>
+
+    </main>
+
+
+<footer>
+<div>
+<img src="./assets/img/delazur_logo.png" alt="Logo Delazur">
+</div>
+    <div>
+            <ul>
+                <li><a href="./index.html">Accueil</a></li>
+                <li><a href="./spectacles.html">Spectacles</a></li>
+                <li><a href="./boutique.html">Boutique</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+    </div>
+    <div>
+        <ul>
+            <li><a href="https://www.instagram.com/delazurband/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a></li>
+            <li><a href="https://music.apple.com/us/artist/delazur/1502322364" aria-label="Apple Music" target="_blank"><i class="fab fa-apple"></i></a></li>
+            <li><a href="https://music.youtube.com/channel/UCgWAueQ2PGlzKfPIjrtn05g" aria-label="Youtube Music" target="_blank"><i class="far fa-play-circle"></i></a></li>
+            <li><a href="https://www.facebook.com/delazurband/" aria-label="Facebook" target="_blank"><i class="fab fa-facebook"></i></a></li>
+            <li><a href="https://open.spotify.com/artist/1YG9iUkHCKcIEopGLn5QYb" aria-label="Spotify" target="_blank"><i class="fab fa-spotify"></i></a></li>
+            <li><a href="https://www.youtube.com/channel/UCNU_NVl0zzl5wluB0_9fNoA" aria-label="Youtube" target="_blank"><i class="fab fa-youtube"></i></a></li>
+            <li><a href="https://fontawesome.com/icons/bandcamp?style=brands" aria-label="Bandcamp" target="_blank"><i class="fab fa-bandcamp"></i></a></li>
+        </ul>
+    </div>
+    <div>
+        <p>Conception et intégration multimédia</p>
+        <p>GR.09 - Décembre 2026</p>
+    </div>
+</footer>
+</body>
+</html>
