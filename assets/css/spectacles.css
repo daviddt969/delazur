@@ -1,0 +1,869 @@
+/* ==================================================
+   1. Configuration générale de la page Spectacles
+   ================================================== */
+
+.page-spectacles {
+  --rose: #d47ba7;
+  --jaune: #f4c555;
+  --noir: #000;
+  --blanc: #fff;
+  --erreur: #8b0000;
+
+  margin: 0;
+  background-color: var(--noir);
+  color: var(--blanc);
+  font-family: Montserrat, Arial, sans-serif;
+}
+
+/* Inclut les bordures et les espacements dans les dimensions. */
+
+.tournee,
+.tournee * {
+  box-sizing: border-box;
+}
+
+/* Respecte les éléments masqués par JavaScript. */
+
+.page-spectacles [hidden] {
+  display: none !important;
+}
+
+
+/* ==================================================
+   2. Accessibilité : lien d'évitement
+   ================================================== */
+
+/* Le lien est masqué jusqu'à sa sélection au clavier. */
+
+.page-spectacles .lien-evitement {
+  position: absolute;
+  top: -200px;
+  left: 1rem;
+  padding: 1rem;
+
+  background-color: var(--blanc);
+  color: var(--noir);
+
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+
+  z-index: 9999;
+}
+
+/* Affiche le lien lorsque l'utilisateur appuie sur Tab. */
+
+.page-spectacles .lien-evitement:focus {
+  top: 1rem;
+}
+
+
+/* ==================================================
+   3. Accessibilité : navigation au clavier
+   ================================================== */
+
+/* Indicateur de focus avec deux couleurs contrastées. */
+
+.page-spectacles a:focus-visible,
+.page-spectacles button:focus-visible,
+.page-spectacles input:focus-visible {
+  outline: 3px solid var(--blanc);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--noir);
+}
+
+/* Le contenu principal reçoit le focus
+   lorsque le lien d'évitement est utilisé. */
+
+.page-spectacles #contenu-principal:focus {
+  outline: 2px solid var(--rose);
+  outline-offset: 4px;
+}
+
+/* Classe utilitaire pour le texte destiné aux lecteurs d'écran. */
+
+.page-spectacles .texte-accessible,
+.page-spectacles .visuallyhidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ==================================================
+   4. Contenu principal
+   ================================================== */
+
+.tournee {
+  width: 84%;
+  margin: 0 auto;
+  padding: 5.5rem 0;
+}
+
+/* Titre principal de la page. */
+
+.tournee h1 {
+  margin: 0 0 2.75rem;
+
+  color: var(--rose);
+
+  font-family: "Damion", cursive;
+  font-size: 2rem;
+  font-weight: normal;
+  line-height: 1.3;
+
+  letter-spacing: .12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+
+/* ==================================================
+   5. Grille des spectacles
+   ================================================== */
+
+/* Sept colonnes. Chaque carte en occupe trois. */
+
+.dates-spectacles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Configuration commune des cartes. */
+
+.carte-spectacle {
+  grid-column: 3 / span 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  min-width: 0;
+  padding: 1rem;
+
+  border: 1px solid var(--rose);
+
+  background-color: rgba(244, 197, 85, .3);
+  color: var(--blanc);
+}
+
+/* Permet au texte de s'adapter à la largeur disponible. */
+
+.carte-spectacle > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Positionnement asymétrique des cartes. */
+
+.carte-spectacle:nth-child(2),
+.carte-spectacle:nth-child(5),
+.carte-spectacle:nth-child(8) {
+  grid-column: 2 / span 3;
+}
+
+.carte-spectacle:nth-child(3),
+.carte-spectacle:nth-child(7),
+.carte-spectacle:nth-child(11) {
+  grid-column: 4 / span 3;
+}
+
+.carte-spectacle:nth-child(4) {
+  grid-column: 1 / span 3;
+}
+
+.carte-spectacle:nth-child(9) {
+  grid-column: 5 / span 3;
+}
+
+
+/* ==================================================
+   6. Contenu des cartes
+   ================================================== */
+
+/* Nom de la salle. */
+
+.carte-spectacle h2 {
+  margin: 0;
+
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* Date du spectacle. */
+
+.carte-spectacle time {
+  display: block;
+  margin-top: .25rem;
+
+  font-size: .875rem;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+/* Ville du spectacle. */
+
+.carte-spectacle p {
+  margin: .5rem 0 0;
+
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+
+/* ==================================================
+   7. Boutons et éléments interactifs
+   ================================================== */
+
+/* Les formulaires utilisent la police de la page. */
+
+.tournee button,
+.tournee input {
+  font: inherit;
+}
+
+/* Identifie les éléments interactifs à la souris. */
+
+.tournee button,
+.tournee .lien-salle {
+  cursor: pointer;
+}
+
+/* Lien vers le site de la salle de spectacle. */
+
+.lien-salle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  min-height: 44px;
+  padding: .65rem .8rem;
+
+  background-color: var(--rose);
+  border: 1px solid var(--jaune);
+  color: var(--noir);
+
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.lien-salle:hover,
+.lien-salle:focus-visible {
+  background-color: var(--blanc);
+  color: var(--noir);
+}
+
+
+/* ==================================================
+   8. Bouton d'inscription à l'infolettre
+   ================================================== */
+
+.tournee .ouvrir-infolettre {
+  width: 100%;
+  min-height: 44px;
+
+  margin-top: 1rem;
+  padding: 1rem;
+
+  border: 0;
+  background-color: var(--jaune);
+  color: var(--noir);
+
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  letter-spacing: .2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.tournee .ouvrir-infolettre:hover,
+.tournee .ouvrir-infolettre:focus-visible {
+  background-color: var(--rose);
+  color: var(--noir);
+}
+
+
+/* ==================================================
+   9. Fenêtre modale de l'infolettre
+   ================================================== */
+
+/* La fenêtre native dialog est centrée par le navigateur. */
+
+.modale-infolettre {
+  position: fixed;
+
+  width: min(28.5rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+
+  margin: auto;
+  padding: 4.25rem clamp(1.25rem, 4vw, 3.125rem) 3rem;
+
+  overflow-y: auto;
+
+  border: 0;
+  background-color: var(--jaune);
+  color: var(--noir);
+}
+
+/* Assombrit la page derrière la fenêtre. */
+
+.modale-infolettre::backdrop {
+  background-color: rgba(0, 0, 0, .8);
+}
+
+/* Titre de la fenêtre modale. */
+
+.modale-infolettre h2 {
+  margin: 0;
+
+  font-size: 1.45rem;
+  line-height: 1.4;
+
+  text-transform: uppercase;
+}
+
+/* Texte explicatif. */
+
+.modale-infolettre p {
+  margin: 1.25rem 0;
+
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
+/* ==================================================
+   10. Formulaire d'inscription
+   ================================================== */
+
+/* Le label est visible en permanence. */
+
+.modale-infolettre label {
+  display: block;
+  margin-bottom: .5rem;
+
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Champ de saisie du courriel. */
+
+.modale-infolettre input {
+  display: block;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: .9rem;
+
+  border: 2px solid var(--noir);
+  border-radius: 0;
+
+  background-color: var(--blanc);
+  color: var(--noir);
+
+  font-size: 1rem;
+}
+
+/* Texte indicatif du champ. */
+
+.modale-infolettre input::placeholder {
+  color: #555;
+  opacity: 1;
+}
+
+/* Indication visuelle lorsque le champ est sélectionné. */
+
+.modale-infolettre input:focus {
+  background-color: var(--blanc);
+}
+
+/* Champ identifié comme invalide par JavaScript. */
+
+.modale-infolettre input[aria-invalid="true"] {
+  border-color: var(--erreur);
+}
+
+/* Message de validation associé au courriel. */
+
+.modale-infolettre #message-courriel {
+  margin: .5rem 0;
+
+  color: var(--erreur);
+
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Évite un espace inutile lorsqu'il n'y a aucun message. */
+
+.modale-infolettre #message-courriel:empty {
+  margin: 0;
+}
+
+
+/* ==================================================
+   11. Bouton de fermeture de la fenêtre
+   ================================================== */
+
+.tournee .croix-infolettre {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border: 0;
+  background-color: transparent;
+  color: var(--noir);
+
+  font-size: 1.5rem;
+}
+
+.tournee .croix-infolettre:hover,
+.tournee .croix-infolettre:focus-visible {
+  background-color: var(--rose);
+}
+
+
+/* ==================================================
+   12. Boutons de soumission et de confirmation
+   ================================================== */
+
+.action-infolettre {
+  display: block;
+
+  max-width: 100%;
+  min-height: 44px;
+
+  margin: 1.8rem auto 0;
+  padding: 1rem 1.2rem;
+
+  border: 1px solid var(--noir);
+  background-color: #eee;
+  color: var(--noir);
+
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.action-infolettre:hover,
+.action-infolettre:focus-visible {
+  background-color: var(--rose);
+  color: var(--noir);
+}
+
+/* Confirmation affichée après l'inscription. */
+
+#confirmation-infolettre {
+  text-align: center;
+}
+
+
+/* ==================================================
+   13. Navigation principale
+   ================================================== */
+
+/* La page active possède une indication supplémentaire
+   qui ne repose pas uniquement sur la couleur. */
+
+.page-spectacles header nav a[aria-current="page"] {
+  font-weight: 800;
+  border-bottom-color: transparent;
+}
+
+
+/* ==================================================
+   14. Adaptation aux tablettes
+   ================================================== */
+
+/* Les cartes suivent leur ordre naturel dans le HTML. */
+
+@media (max-width: 1200px) {
+
+  .tournee {
+    width: min(90%, 44rem);
+    padding: 3rem 0;
+  }
+
+  .dates-spectacles {
+    grid-template-columns: 1fr;
+  }
+
+  .dates-spectacles > .carte-spectacle:nth-child(n) {
+    grid-column: 1;
+
+    padding: 1.1rem;
+    gap: .75rem;
+  }
+
+  .carte-spectacle > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+}
+
+
+/* ==================================================
+   15. Adaptation aux téléphones
+   ================================================== */
+
+@media (max-width: 480px) {
+
+  .tournee {
+    width: 90%;
+    padding: 2rem 0;
+  }
+
+  .tournee h1 {
+    font-size: 1.75rem;
+  }
+
+  /* Le contenu passe sur plusieurs lignes afin
+     d'éviter le débordement horizontal. */
+
+  .carte-spectacle {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .lien-salle {
+    width: 100%;
+  }
+
+  .tournee .ouvrir-infolettre {
+    letter-spacing: .08em;
+  }
+
+  .modale-infolettre {
+    padding: 3.5rem 1.25rem 2rem;
+  }
+
+  .modale-infolettre h2 {
+    font-size: 1.25rem;
+  }
+
+}
+
+
+/* ==================================================
+   16. Version ordinateur
+   ================================================== */
+
+@media (min-width: 1201px) {
+
+  /* Fond de la page. */
+
+  body.page-spectacles {
+    background-color: var(--noir);
+  }
+
+  /* En-tête sur toute la largeur. */
+
+  .page-spectacles > header {
+    grid-column: 1 / -1;
+  }
+
+  /* Image décorative du groupe. */
+
+  .page-spectacles > header > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: auto;
+    padding: 3.2vw 0;
+
+    background: url("../img/header.jpg")
+                center center / cover no-repeat;
+  }
+
+  /* Logo du groupe. */
+
+  .page-spectacles > header > div > img {
+    display: block;
+
+    width: 87.5%;
+    height: auto;
+
+    background-color: rgba(0, 0, 0, .7);
+  }
+
+  /* Navigation principale. */
+
+  .page-spectacles > header > nav {
+    background-color: var(--noir);
+  }
+
+  .page-spectacles > header > nav > ul {
+    display: flex;
+
+    width: 87.5%;
+    margin: 0 auto;
+    padding: 0;
+
+    gap: 16px;
+
+    font-size: 1.25rem;
+  }
+
+  .page-spectacles > header > nav li {
+    flex: 1;
+  }
+
+  /* Contenu principal. */
+
+  .tournee {
+    grid-column: 1 / -1;
+
+    width: min(83.6%, 1073px);
+    margin: 0 auto;
+    padding: 44px 0 12px;
+  }
+
+  .tournee h1 {
+    margin: 0 0 40px;
+
+    font-family: "Damion", cursive;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.3;
+
+    letter-spacing: 3px;
+  }
+
+  .dates-spectacles {
+    gap: 15px;
+  }
+
+  .carte-spectacle {
+    min-height: 79px;
+    padding: 14px 15px;
+  }
+
+  .carte-spectacle h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .carte-spectacle time {
+    font-size: .875rem;
+  }
+
+  .carte-spectacle p {
+    margin: 6px 0 0;
+    font-size: .875rem;
+  }
+
+  .lien-salle {
+    min-width: 80px;
+    min-height: 44px;
+
+    padding: 8px;
+
+    font-size: .75rem;
+  }
+
+  .tournee .ouvrir-infolettre {
+    min-height: 44px;
+
+    margin-top: 15px;
+    padding: 12px 20px;
+
+    font-size: .875rem;
+    letter-spacing: 3px;
+  }
+
+}
+
+
+/* ==================================================
+   17. Décoration du menu sur ordinateur
+   ================================================== */
+
+@media (min-width: 1201px) {
+
+  .page-spectacles header nav a {
+    position: relative;
+    border-bottom-color: transparent;
+  }
+
+  .page-spectacles header nav a:not([aria-current="page"])::after {
+    content: "";
+
+    position: absolute;
+    bottom: -1px;
+    left: 5%;
+    right: 5%;
+
+    height: 1px;
+
+    background-color: currentColor;
+
+    pointer-events: none;
+  }
+
+  .page-spectacles header nav a[href="./boutique.html"]::after {
+    right: -8px;
+  }
+
+  .page-spectacles header nav a[href="./contact.html"]::after {
+    left: -8px;
+  }
+
+}
+
+
+/* ==================================================
+   18. Pied de page
+   ================================================== */
+
+/* Taille du texte et lisibilité générale. */
+
+.page-spectacles footer {
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+/* Liens des navigations du pied de page. */
+
+.page-spectacles footer nav a {
+  color: inherit;
+}
+
+/* Identifie la page active. */
+
+.page-spectacles footer a[aria-current="page"] {
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+/* Navigation des réseaux sociaux.
+   Compatible avec les nouvelles balises nav du HTML. */
+
+.page-spectacles footer > div:nth-child(3) nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+
+  gap: .25rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.page-spectacles footer > div:nth-child(3) nav li {
+  padding: 0;
+}
+
+/* Surface interactive suffisante pour les icônes. */
+
+.page-spectacles footer > div:nth-child(3) nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 44px;
+  min-height: 44px;
+
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.page-spectacles footer > div:nth-child(3) nav a:hover {
+  color: var(--rose);
+}
+
+
+/* ==================================================
+   19. Pied de page sur ordinateur
+   ================================================== */
+
+@media (min-width: 1201px) {
+
+  .page-spectacles footer {
+    padding: 0 25px;
+    font-size: .875rem;
+  }
+
+  .page-spectacles footer img {
+    display: block;
+
+    width: 75px;
+    height: auto;
+  }
+
+}
+
+
+/* ==================================================
+   20. Pied de page sur téléphone
+   ================================================== */
+
+@media (max-width: 480px) {
+
+  .page-spectacles footer {
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .page-spectacles footer nav ul {
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* ==================================================
+   21. Respect des préférences d'animation
+   ================================================== */
+
+/* Réduit les animations et les transitions lorsque
+   l'utilisateur a activé cette préférence système. */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .page-spectacles,
+  .page-spectacles *,
+  .page-spectacles *::before,
+  .page-spectacles *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}

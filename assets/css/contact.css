@@ -1,0 +1,661 @@
+/* ==================================================
+   VERSION MOBILE — MOBILE FIRST
+   ================================================== */
+
+
+/* Structure générale de la page Contact */
+
+.page-contact,
+.page-contact * {
+    box-sizing: border-box;
+}
+
+.page-contact {
+    background-color: black;
+    padding: 2rem;
+}
+
+
+/* Titre de la page */
+
+.page-contact h2 {
+    font-family: 'Damion', cursive;
+    font-weight: normal;
+    color: #d679a6;
+    text-align: center;
+    font-size: 4rem;
+    margin: 0 0 3rem;
+    text-transform: uppercase;
+}
+
+
+/* ==================================================
+   STRUCTURE DU FORMULAIRE
+   ================================================== */
+
+#formulaire-contact {
+    background-color: #f5c555;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    width: 100%;
+    margin: 0 auto;
+    color: black;
+}
+
+
+/* Consignes du formulaire */
+
+.page-contact .consigne-formulaire {
+    color: black;
+    text-align: center;
+    font-weight: bold;
+    margin: 0;
+}
+
+
+/* Organisation des champs */
+
+.page-contact .champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+
+/* Apparence des étiquettes */
+
+.page-contact label {
+    color: black;
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+/* Indications sous les champs */
+
+.page-contact small {
+    color: #333;
+    font-size: 0.9em;
+}
+
+
+/* Apparence des champs de saisie */
+
+.page-contact .champ input,
+.page-contact .champ select {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid black;
+    border-radius: 0;
+    color: black;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0.8rem 0;
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* Champ sélectionné */
+
+.page-contact .champ input:focus,
+.page-contact .champ select:focus {
+    outline: 2px solid black;
+    outline-offset: 2px;
+}
+
+
+/* ==================================================
+   ENCADRÉS DU FORMULAIRE
+   ================================================== */
+
+.page-contact fieldset {
+    border: 2px solid #d679a6;
+    padding: 2rem;
+    margin: 0;
+    min-width: 0;
+}
+
+
+/* Titres des encadrés */
+
+.page-contact legend {
+    color: black;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+
+/* Dimensions et centrage des encadrés */
+
+.page-contact .informations-generales,
+.page-contact .adresse,
+.page-contact .membres {
+    width: 82%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ==================================================
+   INFORMATIONS GÉNÉRALES
+   ================================================== */
+
+.page-contact .informations-generales {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+
+/* ==================================================
+   ADRESSE
+   ================================================== */
+
+.page-contact .adresse {
+    background-color: #e6a084;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 4rem 3rem;
+}
+
+
+/* Sélection de la province */
+
+.page-contact .adresse select {
+    width: 75%;
+    border: 1px solid black;
+    padding: 1rem;
+    background-color: transparent;
+    border-radius: 0;
+}
+
+
+/* ==================================================
+   ORGANISATION DES AUTRES SECTIONS
+   ================================================== */
+
+.page-contact .preferences,
+.page-contact .evaluation,
+.page-contact .spectacle,
+.page-contact .mot-de-passe {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ==================================================
+   PRÉFÉRENCES
+   ================================================== */
+
+.page-contact .preferences {
+    margin-top: 4rem;
+    gap: 3rem;
+}
+
+
+/* Sélecteur de couleur */
+
+.page-contact .champ input[type="color"] {
+    width: 35px;
+    height: 25px;
+    padding: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* Sélection des fichiers */
+
+.page-contact input[type="file"] {
+    max-width: 100%;
+}
+
+
+/* ==================================================
+   ÉVALUATION
+   ================================================== */
+
+.page-contact .evaluation {
+    margin-top: 6rem;
+}
+
+
+/* Personnalisation du curseur */
+
+.page-contact .champ input[type="range"] {
+    appearance: none;
+    background-color: #d679a6;
+    height: 0.8rem;
+    border: 1px solid black;
+    border-radius: 1rem;
+    padding: 0;
+    margin: 2rem 0;
+    cursor: pointer;
+}
+
+
+/* Bouton du curseur — Chrome, Edge et Safari */
+
+.page-contact input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    background-color: #f5c555;
+    border: 2px solid black;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+
+/* Bouton du curseur — Firefox */
+
+.page-contact input[type="range"]::-moz-range-thumb {
+    background-color: #f5c555;
+    border: 2px solid black;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+
+/* Bordure sous la notation */
+
+.page-contact .evaluation .champ:last-child {
+    border-bottom: 1px solid black;
+    padding-bottom: 1rem;
+}
+
+
+/* Affichage dynamique de la note */
+
+.page-contact #affichage-note {
+    display: block;
+    color: black;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+
+/* ==================================================
+   SPECTACLE ET ACTIVITÉS
+   ================================================== */
+
+.page-contact .spectacle {
+    margin-top: 6rem;
+}
+
+
+/* Retirer la bordure autour des activités */
+
+.page-contact .activites {
+    border: none;
+    padding: 0;
+}
+
+
+/* ==================================================
+   MEMBRES DU GROUPE ET CHOIX
+   ================================================== */
+
+.page-contact .membres {
+    margin-top: 4rem;
+}
+
+
+/* Organisation des choix */
+
+.page-contact .choix-activites,
+.page-contact .choix-membres {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+
+/* Alignement des choix et des étiquettes */
+
+.page-contact .choix-activites > div,
+.page-contact .choix-membres > div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+
+/* Cases à cocher et boutons radio */
+
+.page-contact input[type="checkbox"],
+.page-contact input[type="radio"] {
+    width: auto;
+    margin: 0;
+    accent-color: #d679a6;
+    cursor: pointer;
+}
+
+
+/* ==================================================
+   MOT DE PASSE
+   ================================================== */
+
+.page-contact .mot-de-passe {
+    width: 75%;
+    gap: 0.5rem;
+}
+
+
+/* ==================================================
+   MESSAGES DE VALIDATION JAVASCRIPT
+   ================================================== */
+
+.page-contact #message-formulaire {
+    text-align: center;
+    font-weight: bold;
+    border-radius: 5px;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+
+/* Message d'erreur */
+
+.page-contact #message-formulaire.erreur {
+    padding: 1.5rem;
+    color: #991b1b;
+    background-color: #fee2e2;
+    border: 1px solid #991b1b;
+}
+
+
+/* Message de succès */
+
+.page-contact #message-formulaire.succes {
+    padding: 1.5rem;
+    color: #166534;
+    background-color: #dcfce7;
+    border: 1px solid #166534;
+}
+
+
+/* ==================================================
+   BOUTONS DU FORMULAIRE
+   ================================================== */
+
+.page-contact .boutons-formulaire {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+}
+
+
+/* Apparence des boutons */
+
+.page-contact .boutons-formulaire button {
+    background-color: transparent;
+    border: 1px solid black;
+    color: black;
+    font-family: inherit;
+    font-size: inherit;
+    width: 12rem;
+    max-width: 100%;
+    padding: 1.5rem 0;
+    cursor: pointer;
+}
+
+
+/* Survol des boutons */
+
+.page-contact .boutons-formulaire button:hover {
+    background-color: #d679a6;
+}
+
+
+/* ==================================================
+   ACCESSIBILITÉ
+   ================================================== */
+
+
+/* Indicateur de navigation au clavier */
+
+.page-contact input:focus-visible,
+.page-contact select:focus-visible,
+.page-contact button:focus-visible {
+    outline: 2px solid black;
+    outline-offset: 3px;
+}
+
+
+/* Lien d'évitement masqué par défaut */
+
+.lien-evitement {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    padding: 1rem;
+    background-color: white;
+    color: black;
+    z-index: 1000;
+}
+
+
+/* Affichage du lien lors de la navigation au clavier */
+
+.lien-evitement:focus {
+    top: 1rem;
+}
+
+
+/* ==================================================
+   PIED DE PAGE
+   ================================================== */
+
+.page-contact + footer {
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+
+/* ==================================================
+   AJUSTEMENTS POUR LES PETITS ÉCRANS
+   ================================================== */
+
+@media screen and (max-width: 480px) {
+
+    .page-contact {
+        padding: 1rem;
+    }
+
+    #formulaire-contact {
+        padding: 1.5rem;
+    }
+
+    .page-contact h2 {
+        font-size: 3rem;
+    }
+
+    .page-contact .informations-generales,
+    .page-contact .adresse,
+    .page-contact .membres,
+    .page-contact .preferences,
+    .page-contact .evaluation,
+    .page-contact .spectacle,
+    .page-contact .mot-de-passe {
+        width: 100%;
+    }
+
+    .page-contact fieldset {
+        padding: 1.5rem;
+    }
+
+    .page-contact .adresse select {
+        width: 100%;
+    }
+
+    .page-contact .boutons-formulaire {
+        gap: 1rem;
+    }
+}
+
+
+/* ==================================================
+   VERSION DESKTOP — 1200 PX ET PLUS
+   ================================================== */
+
+@media screen and (min-width: 1200px) {
+
+
+    /* Taille des textes */
+
+    .page-contact form {
+        font-size: 1.2rem;
+    }
+
+
+    /* Informations générales sur deux colonnes */
+
+    .page-contact .informations-generales {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 6rem;
+    }
+
+
+    /* Champs occupant toute la largeur */
+
+    .page-contact .champ-large {
+        grid-column: 1 / -1;
+    }
+
+
+    /* Adresse sur cinq colonnes */
+
+    .page-contact .adresse {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        padding: 6rem 3rem 3rem;
+    }
+
+
+    /* Dimensions des champs de l'adresse */
+
+    .page-contact .adresse input,
+    .page-contact .adresse select {
+        width: 100%;
+    }
+
+
+    /* Préférences sur quatre colonnes */
+
+    .page-contact .preferences {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+
+    /* Évaluation sur deux colonnes */
+
+    .page-contact .evaluation {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* Spectacle sur deux colonnes */
+
+    .page-contact .spectacle {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* Organisation horizontale des activités */
+
+    .page-contact .choix-activites {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+    }
+
+
+    /* Alignement du titre des activités */
+
+    .page-contact .activites legend {
+        text-align: left;
+        margin-left: 0;
+        padding: 0;
+    }
+
+
+    /* Membres du groupe sur quatre colonnes */
+
+    .page-contact .choix-membres {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .page-contact .choix-membres > div {
+        justify-content: flex-start;
+    }
+
+
+    /* Espacement entre les sections */
+
+    .page-contact .preferences,
+    .page-contact .evaluation,
+    .page-contact .spectacle,
+    .page-contact .membres,
+    .page-contact .mot-de-passe {
+        margin-top: 2rem;
+    }
+
+
+    /* Élargissement des encadrés */
+
+    .page-contact .informations-generales,
+    .page-contact .adresse,
+    .page-contact .membres {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+
+    /* Ajustement des marges intérieures */
+
+    .page-contact .preferences,
+    .page-contact .evaluation,
+    .page-contact .spectacle {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 3rem;
+        column-gap: 5rem;
+    }
+
+
+    /* Mot de passe */
+
+    .page-contact .mot-de-passe {
+        width: 100%;
+        max-width: none;
+        padding: 0 3rem;
+    }
+
+    .page-contact .mot-de-passe input {
+        width: 75%;
+    }
+
+
+} /* Fin de la Media Query Desktop */
