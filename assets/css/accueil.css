@@ -1,13 +1,78 @@
-/* Styles propres à la page d'accueil. Les styles communs restent inchangés. */
+/* ==================================================
+   1. ACCESSIBILITÉ
+   ================================================== */
+
+/* Masque visuellement un élément sans le retirer
+   des technologies d'assistance. */
+
+.visuallyhidden,
+.lien-evitement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* Affiche le lien d'évitement lorsque l'utilisateur
+   navigue avec la touche Tab. */
+
+.lien-evitement:focus {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: auto;
+    height: auto;
+    padding: 1rem;
+    margin: 0;
+    clip-path: none;
+    background-color: white;
+    color: black;
+    z-index: 10000;
+}
+
+
+/* Indicateur de focus pour la navigation au clavier. */
+
 .page-accueil > header a:focus-visible,
 .page-accueil > footer a:focus-visible,
+.page-accueil .lien-evitement:focus-visible,
 .accueil a:focus-visible,
+.accueil button:focus-visible,
 .accueil .membre:focus-visible {
     outline: 3px solid #f5c555;
     outline-offset: 3px;
+    box-shadow: 0 0 0 2px black;
 }
 
-/* Présentation de l'album */
+
+/* ==================================================
+   2. CONFIGURATION GÉNÉRALE
+   ================================================== */
+
+.accueil,
+.accueil * {
+    box-sizing: border-box;
+}
+
+.accueil {
+    min-width: 0;
+}
+
+.accueil img {
+    max-width: 100%;
+}
+
+
+/* ==================================================
+   3. PRÉSENTATION DE L'ALBUM
+   ================================================== */
+
 .accueil .album {
     display: flex;
     justify-content: space-between;
@@ -17,96 +82,424 @@
     background-color: rgba(245, 197, 85, 0.8);
     color: black;
 }
+
+
+/* Conteneur de la pochette de l'album. */
+
 .accueil .album-image {
     position: relative;
     isolation: isolate;
     width: 18rem;
+    max-width: 100%;
     flex-shrink: 0;
 }
+
+
+/* Pochette et effet décoratif. */
+
 .accueil .album-image img {
     display: block;
     width: 100%;
-    box-shadow: 2rem 0 rgba(255, 225, 225, 0.5), 4rem 0 rgba(255, 225, 225, 0.3), 6rem 0 rgba(255, 225, 225, 0.15);
+    height: auto;
+
+    box-shadow:
+        2rem 0 rgba(255, 225, 225, 0.5),
+        4rem 0 rgba(255, 225, 225, 0.3),
+        6rem 0 rgba(255, 225, 225, 0.15);
 }
+
+
+/* Description de l'album. */
+
+.accueil .album-description {
+    position: relative;
+    min-width: 0;
+}
+
 .accueil .album-description h2 {
     margin: 0 0 3rem;
     font-size: 3.5rem;
     text-transform: uppercase;
+    overflow-wrap: anywhere;
 }
-.accueil .album-description p { margin: 0 0 0.8rem; }
+
+.accueil .album-description p {
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+}
+
+
+/* ==================================================
+   4. LIEN SPOTIFY
+   ================================================== */
+
 .accueil .lien-spotify {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 2rem;
-    color: black;
-    text-decoration: none;
-}
-.accueil .fleche, .accueil .lien-spotify i { font-size: 3rem; }
-.accueil .lien-spotify:hover i,
-.accueil .lien-spotify:focus-visible i { color: #006b2c; transform: scale(1.1); }
 
-/* Présentation et carrousel horizontal */
-.accueil .presentation { padding: 5rem 2rem; }
+    color: black;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+
+/* Dimensions des icônes. */
+
+.accueil .fleche,
+.accueil .lien-spotify i {
+    font-size: 3rem;
+}
+
+
+/* Le survol et le focus produisent le même effet. */
+
+.accueil .lien-spotify:hover i,
+.accueil .lien-spotify:focus-visible i {
+    color: #006b2c;
+    transform: scale(1.1);
+}
+
+
+/* Indicateur de focus adapté au fond jaune. */
+
+.accueil .lien-spotify:focus-visible {
+    outline: 3px solid black;
+    outline-offset: 4px;
+    box-shadow: none;
+}
+
+
+/* ==================================================
+   5. PRÉSENTATION DU GROUPE
+   ================================================== */
+
+.accueil .presentation {
+    padding: 5rem 2rem;
+}
+
 .accueil .presentation h2 {
     font-family: 'Damion', cursive;
     color: #d679a6;
     font-size: 2.7rem;
     margin: 0 0 3rem;
 }
-.accueil .presentation > p { line-height: 1.5; }
+
+.accueil .presentation > p {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   6. CARROUSEL DES MEMBRES
+   ================================================== */
+
 .accueil .carrousel {
     display: flex;
     justify-content: space-between;
     gap: 2rem;
+
+    /* Permet le défilement horizontal. */
     overflow-x: auto;
+
+    /* Facilite le positionnement des cartes. */
     scroll-snap-type: x proximity;
-    padding: 0.6rem;
+
+    /* Empêche le débordement du conteneur. */
+    min-width: 0;
+    max-width: 100%;
+
+    /* Laisse suffisamment d'espace pour le focus. */
+    padding: 1rem;
 }
+
+
+/* Carte individuelle d'un membre. */
+
 .accueil .membre {
     position: relative;
     isolation: isolate;
+
     flex: 1 0 22%;
     min-width: 22rem;
     min-height: 34rem;
+
     background-color: #171717;
+    color: white;
+
     scroll-snap-align: start;
 }
+
+
+/* Portrait du membre. */
+
 .accueil .membre > img {
     position: absolute;
     inset: 0;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     z-index: -1;
+
     transition: filter 0.2s;
 }
+
+
+/* Nom du membre. */
+
 .accueil .membre h3 {
     margin: 0;
     padding: 1.5rem 1rem;
+
     font-size: 1.7rem;
     font-weight: normal;
-    color: #f5c555;
-    text-transform: uppercase;
-}
-.accueil .membre-description { padding: 1rem; opacity: 0; }
-.accueil .membre-description table { width: 100%; border-collapse: collapse; font-size: 1.25rem; line-height: 1.3; }
-.accueil .membre-description th, .accueil .membre-description td { padding: 0.65rem 0.35rem; border-bottom: 1px solid white; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.accueil .membre-description th { width: 48%; font-weight: normal; }
-.accueil .membre:hover > img, .accueil .membre:focus-within > img { filter: brightness(0.3); }
-.accueil .membre:hover .membre-description, .accueil .membre:focus-within .membre-description { opacity: 1; }
+    line-height: 1.4;
 
-/* Seul breakpoint propre à l'accueil : 800 px. */
+    color: #f5c555;
+    background-color: rgba(0, 0, 0, 0.85);
+
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   7. DESCRIPTION DES MEMBRES
+   ================================================== */
+
+/* La description reste accessible aux lecteurs d'écran
+   même lorsqu'elle est visuellement transparente. */
+
+.accueil .membre-description {
+    padding: 1rem;
+    opacity: 0;
+
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+}
+
+
+/* Configuration des tableaux. */
+
+.accueil .membre-description table {
+    width: 100%;
+    border-collapse: collapse;
+
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+
+/* Cellules et en-têtes des tableaux. */
+
+.accueil .membre-description th,
+.accueil .membre-description td {
+    padding: 0.65rem 0.35rem;
+
+    border-bottom: 1px solid white;
+
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+
+/* En-têtes de lignes. */
+
+.accueil .membre-description th {
+    width: 48%;
+    font-weight: 600;
+}
+
+
+/* Retire la bordure de la dernière ligne. */
+
+.accueil .membre-description tr:last-child th,
+.accueil .membre-description tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ==================================================
+   8. INTERACTIONS AVEC LES MEMBRES
+   ================================================== */
+
+/* Assombrit le portrait au survol ou au focus. */
+
+.accueil .membre:hover > img,
+.accueil .membre:focus-within > img {
+    filter: brightness(0.3);
+}
+
+
+/* Affiche les informations à la souris et au clavier. */
+
+.accueil .membre:hover .membre-description,
+.accueil .membre:focus-within .membre-description {
+    opacity: 1;
+}
+
+
+/* ==================================================
+   9. PIED DE PAGE
+   ================================================== */
+
+/* Assure des dimensions minimales pour les liens
+   des réseaux sociaux. */
+
+.page-accueil > footer div:nth-child(3) a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 24px;
+    min-height: 24px;
+}
+
+
+/* ==================================================
+   10. ADAPTATION AUX PETITS ÉCRANS
+   ================================================== */
+
 @media (max-width: 800px) {
-    .accueil .album { position: relative; isolation: isolate; min-height: 30rem; padding: 3rem; }
-    .accueil .album-image { position: absolute; right: 3rem; width: 60%; max-width: 30rem; z-index: -1; }
-    .accueil .album-image img { box-shadow: none; opacity: 0.7; }
-    .accueil .album-description h2 { font-size: 3.5rem; }
-    .accueil .lien-spotify { flex-wrap: wrap; gap: 1rem; }
-    .accueil .carrousel { flex-direction: column; align-items: center; overflow: visible; gap: 3rem; }
-    .accueil .membre { flex: auto; width: 100%; max-width: 29rem; min-width: 0; }
-    .accueil .membre-description { opacity: 1; }
-    .accueil .membre > img { filter: brightness(0.3); }
-    .page-accueil > footer { grid-column: 1 / -1; padding: 0 2rem; }
-    .page-accueil > footer div:nth-child(3) ul { flex-wrap: wrap; justify-content: center; }
-    .page-accueil > footer div:nth-child(3) ul li { padding: 0 0.8rem; }
+
+    /* Présentation de l'album. */
+
+    .accueil .album {
+        position: relative;
+        isolation: isolate;
+
+        min-height: 30rem;
+        padding: 3rem;
+    }
+
+    .accueil .album-image {
+        position: absolute;
+
+        right: 3rem;
+        width: 60%;
+        max-width: 30rem;
+
+        z-index: -1;
+    }
+
+    .accueil .album-image img {
+        box-shadow: none;
+        opacity: 0.7;
+    }
+
+
+    /* Fond semi-opaque pour maintenir la lisibilité
+       du texte par-dessus la pochette. */
+
+    .accueil .album-description {
+        padding: 1rem;
+        background-color: rgba(245, 197, 85, 0.95);
+    }
+
+    .accueil .album-description h2 {
+        font-size: 2.8rem;
+        margin-bottom: 2rem;
+    }
+
+    .accueil .lien-spotify {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+
+    /* Présentation verticale des membres. */
+
+    .accueil .carrousel {
+        flex-direction: column;
+        align-items: center;
+        overflow: visible;
+        gap: 3rem;
+        scroll-snap-type: none;
+    }
+
+    .accueil .membre {
+        flex: auto;
+        width: 100%;
+        max-width: 29rem;
+        min-width: 0;
+    }
+
+
+    /* Les descriptions restent visibles sur mobile. */
+
+    .accueil .membre-description {
+        opacity: 1;
+    }
+
+    .accueil .membre > img {
+        filter: brightness(0.3);
+    }
+
+
+    /* Adaptation du pied de page. */
+
+    .page-accueil > footer {
+        grid-column: 1 / -1;
+        padding: 0 2rem;
+    }
+
+    .page-accueil > footer div:nth-child(3) ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .page-accueil > footer div:nth-child(3) ul li {
+        padding: 0 0.8rem;
+    }
+}
+
+
+/* ==================================================
+   11. APPAREILS SANS SURVOL
+   ================================================== */
+
+/* Permet de consulter les descriptions sur les appareils
+   tactiles, indépendamment de la largeur de l'écran. */
+
+@media (hover: none) {
+
+    .accueil .membre-description {
+        opacity: 1;
+    }
+
+    .accueil .membre > img {
+        filter: brightness(0.3);
+    }
+}
+
+
+/* ==================================================
+   12. PRÉFÉRENCES DE RÉDUCTION DES ANIMATIONS
+   ================================================== */
+
+/* Respecte les préférences d'accessibilité définies
+   dans le système d'exploitation de l'utilisateur. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .accueil .membre > img,
+    .accueil .lien-spotify i {
+        transition: none;
+        animation: none;
+    }
+
+    .accueil .lien-spotify:hover i,
+    .accueil .lien-spotify:focus-visible i {
+        transform: none;
+    }
+
+    .accueil .carrousel {
+        scroll-behavior: auto;
+        scroll-snap-type: none;
+    }
 }
