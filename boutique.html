@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELAZUR - boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Damion&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/app.css">
+    <script src="./assets/js/boutique.js" defer></script>
+</head>
+<body>
+    <header>
+        <div>
+            <img src="./assets/img/delazur_logo.png" alt="Logo de Delazur">
+            <h1 class="visuallyhidden">Delazur</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a class="serif" href="./index.html">Accueil</a></li>
+                <li><a class="serif" href="./spectacles.html">Spectacles</a></li>
+                <li><a class="serif active" href="./boutique.html" aria-current="page">Boutique</a></li>
+                <li><a class="serif" href="./contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="boutique">
+
+    
+        <button class="bouton-panier" type="button" aria-haspopup="dialog" aria-controls="panier">
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+            <span class="visuallyhidden">Ouvrir le panier d'achat,</span>
+            <span class="compteur" data-compteur hidden>0</span>
+            <span class="visuallyhidden">article(s)</span>
+        </button>
+
+        <h2 class="boutique__titre serif">Boutique</h2>
+
+        <section class="categorie" aria-labelledby="titre-albums">
+            <h3 class="categorie__titre" id="titre-albums">Albums</h3>
+            <div class="grille grille--albums">
+                <article class="produit produit--album">
+                    <h4 class="produit__nom">Azur Mimosa</h4>
+                    <img class="produit__image" src="./assets/img/azur-mimosa.png" alt="Pochette de l'album Azur Mimosa" width="300" height="300">
+                    <ul class="produit__options">
+                        <li class="option">
+                            <span class="option__type">CD</span>
+                            <span class="option__prix">20$</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Azur Mimosa" data-type="CD" data-prix="20" aria-label="Ajouter Azur Mimosa, CD, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">Vinyle</span>
+                            <span class="option__prix">30$</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Azur Mimosa" data-type="Vinyle" data-prix="30" aria-label="Ajouter Azur Mimosa, Vinyle, au panier">Ajouter</button>
+                        </li>
+                    </ul>
+                </article>
+                <article class="produit produit--album">
+                    <h4 class="produit__nom">Nobody Loves Like I Do</h4>
+                    <img class="produit__image" src="./assets/img/t-shirt1.jpg" alt="Pochette de l'album Nobody Loves Like I Do" width="300" height="300">
+                    <ul class="produit__options">
+                        <li class="option">
+                            <span class="option__type">CD</span>
+                            <span class="option__prix">20$</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Nobody Loves Like I Do" data-type="CD" data-prix="20" aria-label="Ajouter Nobody Loves Like I Do, CD, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">Vinyle</span>
+                            <span class="option__prix">30$</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Nobody Loves Like I Do" data-type="Vinyle" data-prix="30" aria-label="Ajouter Nobody Loves Like I Do, Vinyle, au panier">Ajouter</button>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="categorie" aria-labelledby="titre-chandails">
+            <h3 class="categorie__titre" id="titre-chandails">Chandails</h3>
+            <div class="grille grille--chandails">
+                <article class="produit produit--chandail">
+                    <h4 class="produit__nom">Delazur - Bleu</h4>
+                    <p class="produit__prix">20$</p>
+                    <img class="produit__image" src="./assets/img/t-shirt2.png" alt="Chandail Delazur - Bleu" width="300" height="168">
+                    <ul class="produit__options">
+                        <li class="option">
+                            <span class="option__type">S</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Bleu" data-type="S" data-prix="20" aria-label="Ajouter Delazur - Bleu, taille S, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">M</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Bleu" data-type="M" data-prix="20" aria-label="Ajouter Delazur - Bleu, taille M, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">L</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Bleu" data-type="L" data-prix="20" aria-label="Ajouter Delazur - Bleu, taille L, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">XL</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Bleu" data-type="XL" data-prix="20" aria-label="Ajouter Delazur - Bleu, taille XL, au panier">Ajouter</button>
+                        </li>
+                    </ul>
+                </article>
+                <article class="produit produit--chandail">
+                    <h4 class="produit__nom">Delazur - Jaune</h4>
+                    <p class="produit__prix">20$</p>
+                    <img class="produit__image" src="./assets/img/t-shirt3.png" alt="Chandail Delazur - Jaune" width="300" height="168">
+                    <ul class="produit__options">
+                        <li class="option">
+                            <span class="option__type">S</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Jaune" data-type="S" data-prix="20" aria-label="Ajouter Delazur - Jaune, taille S, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">M</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Jaune" data-type="M" data-prix="20" aria-label="Ajouter Delazur - Jaune, taille M, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">L</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Jaune" data-type="L" data-prix="20" aria-label="Ajouter Delazur - Jaune, taille L, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">XL</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Jaune" data-type="XL" data-prix="20" aria-label="Ajouter Delazur - Jaune, taille XL, au panier">Ajouter</button>
+                        </li>
+                    </ul>
+                </article>
+                <article class="produit produit--chandail">
+                    <h4 class="produit__nom">Delazur - Rose</h4>
+                    <p class="produit__prix">20$</p>
+                    <img class="produit__image" src="./assets/img/t-shirt4.png" alt="Chandail Delazur - Rose" width="300" height="168">
+                    <ul class="produit__options">
+                        <li class="option">
+                            <span class="option__type">S</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Rose" data-type="S" data-prix="20" aria-label="Ajouter Delazur - Rose, taille S, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">M</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Rose" data-type="M" data-prix="20" aria-label="Ajouter Delazur - Rose, taille M, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">L</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Rose" data-type="L" data-prix="20" aria-label="Ajouter Delazur - Rose, taille L, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">XL</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Rose" data-type="XL" data-prix="20" aria-label="Ajouter Delazur - Rose, taille XL, au panier">Ajouter</button>
+                        </li>
+                    </ul>
+                </article>
+                <article class="produit produit--chandail">
+                    <h4 class="produit__nom">Delazur - Simple</h4>
+                    <p class="produit__prix">20$</p>
+                    <img class="produit__image" src="./assets/img/t-shirt5.png" alt="Chandail Delazur - Simple" width="300" height="150">
+                    <ul class="produit__options">
+                        <li class="option">
+                            <span class="option__type">S</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Simple" data-type="S" data-prix="20" aria-label="Ajouter Delazur - Simple, taille S, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">M</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Simple" data-type="M" data-prix="20" aria-label="Ajouter Delazur - Simple, taille M, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">L</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Simple" data-type="L" data-prix="20" aria-label="Ajouter Delazur - Simple, taille L, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">XL</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Delazur - Simple" data-type="XL" data-prix="20" aria-label="Ajouter Delazur - Simple, taille XL, au panier">Ajouter</button>
+                        </li>
+                    </ul>
+                </article>
+                <article class="produit produit--chandail">
+                    <h4 class="produit__nom">Nobody Loves Like I Do</h4>
+                    <p class="produit__prix">20$</p>
+                    <img class="produit__image" src="./assets/img/t-shirt1.jpg" alt="Chandail Nobody Loves Like I Do" width="300" height="300">
+                    <ul class="produit__options">
+                        <li class="option">
+                            <span class="option__type">S</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Nobody Loves Like I Do" data-type="S" data-prix="20" aria-label="Ajouter Nobody Loves Like I Do, taille S, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">M</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Nobody Loves Like I Do" data-type="M" data-prix="20" aria-label="Ajouter Nobody Loves Like I Do, taille M, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">L</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Nobody Loves Like I Do" data-type="L" data-prix="20" aria-label="Ajouter Nobody Loves Like I Do, taille L, au panier">Ajouter</button>
+                        </li>
+                        <li class="option">
+                            <span class="option__type">XL</span>
+                            <button class="bouton-ajouter" type="button" data-nom="Nobody Loves Like I Do" data-type="XL" data-prix="20" aria-label="Ajouter Nobody Loves Like I Do, taille XL, au panier">Ajouter</button>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        
+        <dialog class="panier" id="panier" aria-labelledby="titre-panier">
+            <button class="panier__fermer" type="button" aria-label="Fermer le panier">
+                <span aria-hidden="true">&times;</span>
+                <span class="compteur" data-compteur hidden>0</span>
+            </button>
+            <h3 class="panier__titre" id="titre-panier">Panier d'achat</h3>
+            <p class="panier__vide" data-panier-vide>Votre panier est vide.</p>
+            <ul class="panier__liste" data-panier-liste></ul>
+        </dialog>
+
+        
+        <p class="visuallyhidden" aria-live="polite" data-annonce></p>
+    </main>
+
+    <footer>
+        <div>
+            <img src="./assets/img/delazur_logo.png" alt="Logo Delazur">
+        </div>
+        <div>
+            <ul>
+                <li><a href="./index.html">Accueil</a></li>
+                <li><a href="./spectacles.html">Spectacles</a></li>
+                <li><a href="./boutique.html">Boutique</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+                <li><a href="https://www.instagram.com/delazurband/" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="https://music.apple.com/us/artist/delazur/1502322364" aria-label="Apple Music" target="_blank"><i class="fab fa-apple"></i></a></li>
+                <li><a href="https://music.youtube.com/channel/UCgWAueQ2PGlzKfPIjrtn05g" aria-label="Youtube Music" target="_blank"><i class="far fa-play-circle"></i></a></li>
+                <li><a href="https://www.facebook.com/delazurband/" aria-label="Facebook" target="_blank"><i class="fab fa-facebook"></i></a></li>
+                <li><a href="https://open.spotify.com/artist/1YG9iUkHCKcIEopGLn5QYb" aria-label="Spotify" target="_blank"><i class="fab fa-spotify"></i></a></li>
+                <li><a href="https://www.youtube.com/channel/UCNU_NVl0zzl5wluB0_9fNoA" aria-label="Youtube" target="_blank"><i class="fab fa-youtube"></i></a></li>
+                <li><a href="https://fontawesome.com/icons/bandcamp?style=brands" aria-label="Bandcamp" target="_blank"><i class="fab fa-bandcamp"></i></a></li>
+            </ul>
+        </div>
+        <div>
+            <p>Conception et intégration multimédia</p>
+            <p>GR.09 - Décembre 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
