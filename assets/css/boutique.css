@@ -261,3 +261,87 @@
     text-decoration: underline;
     cursor: pointer;
 }
+
+/* ==================================================
+   Corrections d'accessibilité et d'adaptation mobile
+   ================================================== */
+
+/* Empêche le débordement de la grille sur les petits écrans. */
+.grille--albums {
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 28rem), 1fr)
+    );
+}
+
+/* Permet aux options d'achat de passer sur plusieurs lignes. */
+.produit__options {
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+
+/* Empêche les produits de dépasser leur conteneur. */
+.produit {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Augmente la surface interactive des boutons. */
+.bouton-ajouter,
+.bouton-panier,
+.panier__retirer,
+.panier__fermer {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* Améliore le contraste du focus dans la modale blanche. */
+.panier__fermer:focus-visible,
+.panier__retirer:focus-visible {
+    outline-color: var(--couleur-noir);
+}
+
+/* Empêche la modale de dépasser les dimensions de l'écran. */
+.panier {
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Permet aux informations du panier de se redistribuer. */
+.panier__item-details {
+    flex-wrap: wrap;
+}
+
+/* Améliore l'espacement du bouton de retrait. */
+.panier__retirer {
+    padding: 0.4rem 0.8rem;
+}
+
+@media (max-width: 480px) {
+
+    .boutique {
+        padding: 2rem 1rem;
+    }
+
+    .boutique__titre {
+        font-size: 3rem;
+        margin-bottom: 3rem;
+    }
+
+    .bouton-panier {
+        position: relative;
+        display: block;
+        top: auto;
+        right: auto;
+        margin: 0 0 2rem auto;
+    }
+
+    .categorie__titre {
+        margin-bottom: 3rem;
+    }
+
+    .panier {
+        padding: 5rem 1.5rem 2rem;
+    }
+}
