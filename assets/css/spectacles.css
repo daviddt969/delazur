@@ -489,20 +489,7 @@
 
 
 /* ==================================================
-   13. Navigation principale
-   ================================================== */
-
-/* La page active possède une indication supplémentaire
-   qui ne repose pas uniquement sur la couleur. */
-
-.page-spectacles header nav a[aria-current="page"] {
-  font-weight: 800;
-  border-bottom-color: transparent;
-}
-
-
-/* ==================================================
-   14. Adaptation aux tablettes
+   13. Adaptation aux tablettes
    ================================================== */
 
 /* Les cartes suivent leur ordre naturel dans le HTML. */
@@ -534,7 +521,7 @@
 
 
 /* ==================================================
-   15. Adaptation aux téléphones
+   14. Adaptation aux téléphones
    ================================================== */
 
 @media (max-width: 480px) {
@@ -577,7 +564,7 @@
 
 
 /* ==================================================
-   16. Version ordinateur
+   15. Version ordinateur
    ================================================== */
 
 @media (min-width: 1201px) {
@@ -586,59 +573,6 @@
 
   body.page-spectacles {
     background-color: var(--noir);
-  }
-
-  /* En-tête sur toute la largeur. */
-
-  .page-spectacles > header {
-    grid-column: 1 / -1;
-  }
-
-  /* Image décorative du groupe. */
-
-  .page-spectacles > header > div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    height: auto;
-    padding: 3.2vw 0;
-
-    background: url("../img/header.jpg")
-                center center / cover no-repeat;
-  }
-
-  /* Logo du groupe. */
-
-  .page-spectacles > header > div > img {
-    display: block;
-
-    width: 87.5%;
-    height: auto;
-
-    background-color: rgba(0, 0, 0, .7);
-  }
-
-  /* Navigation principale. */
-
-  .page-spectacles > header > nav {
-    background-color: var(--noir);
-  }
-
-  .page-spectacles > header > nav > ul {
-    display: flex;
-
-    width: 87.5%;
-    margin: 0 auto;
-    padding: 0;
-
-    gap: 16px;
-
-    font-size: 1.25rem;
-  }
-
-  .page-spectacles > header > nav li {
-    flex: 1;
   }
 
   /* Contenu principal. */
@@ -709,44 +643,7 @@
 
 
 /* ==================================================
-   17. Décoration du menu sur ordinateur
-   ================================================== */
-
-@media (min-width: 1201px) {
-
-  .page-spectacles header nav a {
-    position: relative;
-    border-bottom-color: transparent;
-  }
-
-  .page-spectacles header nav a:not([aria-current="page"])::after {
-    content: "";
-
-    position: absolute;
-    bottom: -1px;
-    left: 5%;
-    right: 5%;
-
-    height: 1px;
-
-    background-color: currentColor;
-
-    pointer-events: none;
-  }
-
-  .page-spectacles header nav a[href="./boutique.html"]::after {
-    right: -8px;
-  }
-
-  .page-spectacles header nav a[href="./contact.html"]::after {
-    left: -8px;
-  }
-
-}
-
-
-/* ==================================================
-   18. Pied de page
+   16. Pied de page
    ================================================== */
 
 /* Taille du texte et lisibilité générale. */
@@ -810,7 +707,7 @@
 
 
 /* ==================================================
-   19. Pied de page sur ordinateur
+   17. Pied de page sur ordinateur
    ================================================== */
 
 @media (min-width: 1201px) {
@@ -831,7 +728,7 @@
 
 
 /* ==================================================
-   20. Pied de page sur téléphone
+   18. Pied de page sur téléphone
    ================================================== */
 
 @media (max-width: 480px) {
@@ -849,7 +746,7 @@
 
 
 /* ==================================================
-   21. Respect des préférences d'animation
+   19. Respect des préférences d'animation
    ================================================== */
 
 /* Réduit les animations et les transitions lorsque
